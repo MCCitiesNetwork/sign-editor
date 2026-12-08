@@ -84,7 +84,7 @@ Packages under `com.minecraftcitiesnetwork.signeditor`:
 ## Tests
 
 - Unit (`./gradlew test`): every rule class, the listeners' logic methods, messages and reload.
-- Live (`plugwrightTest`, 35 specs in `src/test/e2e/tests`): `SignCommand`, `LineArguments`, `PaperSignAccess`,
+- Live (`plugwrightTest`, 36 specs in `src/test/e2e/tests`): `SignCommand`, `LineArguments`, `PaperSignAccess`,
   `PaperSignTargeter`, the listeners and the plugin class, on a real server, including the sign editor.
 - By hand only (the in-game table at the end of Task 17 in the plan): wax particles and sounds; wall,
   hanging and wall hanging signs; a newly placed sign; a player with one permission; a plugin that

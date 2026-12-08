@@ -401,7 +401,7 @@ Used to preload the sign editor and to suggest existing text.
 
 | ID | Requirement |
 |---|---|
-| TGT-1 | The target is the first block on the player's line of sight within 20 blocks, found by block ray tracing. |
+| TGT-1 | The target is the first block on the player's line of sight within the player's own reach, found by block ray tracing. The reach is that player's block interaction range attribute: 4.5 blocks by default, more in creative mode, and whatever items, commands or plugins add. A sign a command can target is then never too far for the sign editor to open, and no distance is fixed in the plugin. |
 | TGT-2 | The target counts only if its block state is a sign. All sign kinds count: standing, wall, hanging and wall hanging. |
 
 ### 7.2 Acting now or waiting for a right-click
@@ -501,7 +501,7 @@ A session starts in two ways:
 | EDIT-3 | On session start: remember the sign's location and side, and the editable form of the side's four lines as sent in EDIT-4. The session is the player's one waiting slot. |
 | EDIT-4 | Send the player, and only that player, a client-side update of the sign that shows each line in editable form (section 6.2). The sign in the world must not change. |
 | EDIT-5 | For `/sign ui`: apply WAX-10. If the game would take a submission for that sign from another player, stop with "another player is editing that sign". On a waxed sign, take the wax off for the session (WAX-12). |
-| EDIT-6 | For `/sign ui`: open the editor through the Paper API on the chosen side. If another plugin refuses the opening, the player is too far from the sign, or it fails, end the session with its clean-up (EDIT-12) and report the failure. |
+| EDIT-6 | For `/sign ui`: open the editor through the Paper API on the chosen side. If another plugin refuses the opening, or it fails, end the session with its clean-up (EDIT-12) and report the failure. |
 
 ### 9.2 Submitting
 
@@ -615,7 +615,7 @@ Brigadier provides subcommand completion and hides subcommands the player may no
 | TAB-2 | `<lines>` argument of `set`, `clear`, `copy` and `cut`: suggest line selections. |
 | TAB-3 | Line selection suggestions: (a) nothing typed: `1`, `2`, `3`, `4`. (b) a valid selection typed: the same text with `,` appended if any line is still unselected, and with `-` appended if a range could continue. (c) text ending in `-`: each possible range end above the range start, up to 4, stopping before a line already selected by an earlier item. (d) text ending in `,`: one suggestion per line not yet selected by earlier items. (e) invalid text: nothing. |
 | TAB-4 | Once a selection covers all four lines, suggest nothing more. |
-| TAB-5 | `<text>` argument of `set`, including the shorthand form: if the player is looking at a sign within range, suggest the editable form of each selected line on the side facing the player, keeping only lines that start with what is typed so far. Otherwise suggest nothing. |
+| TAB-5 | `<text>` argument of `set`, including the shorthand form: if the player is looking at a sign within reach, suggest the editable form of each selected line on the side facing the player, keeping only lines that start with what is typed so far. Otherwise suggest nothing. |
 | TAB-6 | `<page>` argument of `help`: suggest each page number when the sender has more than one page. |
 | TAB-7 | Suggestion code does no file or network work, and never raises an error. |
 

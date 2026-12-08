@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 /** Finds the sign a player means. */
 public interface SignTargeter {
 
-    /** The sign on the player's line of sight within 20 blocks, with the side facing them. */
+    /** The sign on the player's line of sight within the player's reach, with the side facing them. */
     @NotNull Optional<SignSide> inView(@NotNull UUID player);
 
     /** The side facing the player of the sign at that position; empty when no sign is there. */

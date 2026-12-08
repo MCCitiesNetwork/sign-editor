@@ -1,6 +1,6 @@
 import { expect, test } from '@plugwright/runner';
-import { commandWaitsForClick, completions, expectBackLines, expectData, expectLines, expectWaxed,
-  freshSign, lookAtSign, removeSign, rightClickSign, standBehindSign, waxedSign } from './support/signs.js';
+import { commandWaitsForClick, completions, expectBackLines, expectData, expectLines, expectWaxed, freshSign,
+  lookAtSign, removeSign, rightClickSign, standBehindSign, standOutOfReach, waxedSign } from './support/signs.js';
 
 test('/sign set changes the sign the player is looking at', async ({ player, server }) => {
   await freshSign(server, player, 'one', 'two');
@@ -158,4 +158,13 @@ test('undoing an edit to a sign that was removed says the sign is gone', async (
   await removeSign(server);
   player.chat('/sign undo');
   await expect(player).toHaveReceivedMessage('That sign no longer exists.');
+});
+
+test('a sign beyond the player\'s reach is not in view, so the action waits for a right-click', async ({ player, server }) => {
+  await freshSign(server, player, 'one');
+  await standOutOfReach(server, player);
+
+  player.chat('/sign set 1 far');
+  await expect(player).toHaveReceivedMessage('Right-click a sign to apply this.');
+  await expectLines(player, 'one');
 });

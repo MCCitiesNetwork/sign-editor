@@ -22,7 +22,8 @@ wax and the text on its other side stay as they are.
 `/sign` has the aliases `/editsign` and `/se`. A player only sees, and can only run, the
 subcommands they have permission for.
 
-A command acts on the sign the player is looking at, up to 20 blocks away. With no sign in view,
+A command acts on the sign the player is looking at, if it is within their reach: as far as they
+could right-click it. With no sign in view,
 the command waits, and the next sign the player right-clicks receives it. A standing or hanging
 sign has two sides: the side facing the player is the one that changes.
 
@@ -131,7 +132,7 @@ lines in that event has its lines written.
 - While a player has a waxed sign open in the editor, the sign's wax is off in the world. The
   plugin still treats it as waxed, and puts the wax back when the editing session ends. If the server
   crashes or is killed in that moment, the sign stays unwaxed.
-- An editor session ends when the player walks out of reach, the sign is removed or another
+- An editor session ends when the player walks too far from the sign, the sign is removed or another
   player opens it. The player is told. The editor screen itself stays open until they close it,
   and what they then submit is not saved.
 

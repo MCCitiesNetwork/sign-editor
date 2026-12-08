@@ -4505,7 +4505,6 @@ public final class SignEditorPlugin extends JavaPlugin {
   | Place a new sign and type text | Plain game behaviour: `&` is not converted and no report is printed |
   | Open the editor and press Escape without changes | "The sign did not change." |
   | `/sign ui` on a waxed sign | Editor opens; after submitting, the sign is waxed again |
-  | `/sign ui` from 15 blocks away | Note what happens: the game may close an editor that is too far away |
   | Remove operator status, grant only `signeditor.command.set` | Only `set` and the shorthand complete and run; right-click editing is the plain game editor |
   | Install a plugin that cancels `SignChangeEvent`, then `/sign set 1 x` | "You may not edit that sign." and the sign is unchanged |
   | Disconnect with a waiting action, reconnect, `/sign status` | Nothing waiting, empty clipboard, no history |
@@ -4747,6 +4746,7 @@ design in the places below. The code and the spec are current; the listings in t
 | `/sign status` | The right-click hint for anything outstanding | The hint only for an action that waits for a right-click |
 | `/sign unwax` on a sign open in an editor | Not considered | Forgets the suspension and always writes the wax off |
 | Live tests | One bot per test | A two-player spec through the runner's `createPlayer` (`InUse`, a suspended sign still counts as waxed) |
+| Line of sight (TGT-1) | A fixed 20 blocks | The player's own reach (`Attribute.BLOCK_INTERACTION_RANGE`): `/sign ui` from 9 to 20 blocks found the sign and then could not open the editor. The hand check "`/sign ui` from 15 blocks away" is gone: a live spec covers a sign out of reach |
 
 ## Self-check
 
