@@ -1,0 +1,30 @@
+[versions]
+java = "25"
+minecraft = "26.3"
+paper-api = "26.3.build.244-stable"
+annotations = "26.1.0"
+plugin-infrastructure = "1.0.0-SNAPSHOT"
+configurate = "4.2.0"
+junit = "6.1.3"
+checkstyle = "14.4.0"
+shadow = "9.6.1"
+run-paper = "3.1.0"
+plugwright = "3.0.0"
+# The Paper build the live-server tests run on, and the sha256 of its jar: see PaperServerJar in buildSrc.
+plugwright-paper-build = "259"
+plugwright-paper-sha256 = "5efbc6ce4b8e128bfa77fa0d3e79132dfeaaab827abe0f87dd930535e5e489fd"
+
+[libraries]
+shadow-gradle-plugin = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "shadow" }
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper-api" }
+annotations = { module = "org.jetbrains:annotations", version.ref = "annotations" }
+# Compiles against Configurate but does not bring it at runtime, so configurate-yaml is declared too.
+plugin-infrastructure = { module = "com.minecraftcitiesnetwork:plugin-infrastructure", version.ref = "plugin-infrastructure" }
+configurate-yaml = { module = "org.spongepowered:configurate-yaml", version.ref = "configurate" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+[plugins]
+run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-paper" }
+plugwright = { id = "io.github.drownek.plugwright", version.ref = "plugwright" }

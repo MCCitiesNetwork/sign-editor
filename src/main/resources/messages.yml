@@ -1,0 +1,126 @@
+# SignEditor messages, in MiniMessage format: docs.advntr.dev/minimessage
+# Keys you leave out use the wording in defaults/messages.yml.
+#
+# Colours:  <green> something happened   <red> something did not   <yellow> a state you are in
+#           <gold> the thing acted on    <white> a live value or a command to type
+#           <gray> a hint                <dark_gray> structure only
+# <prefix> goes on lines that stand alone. Rows inside a listing do not carry it.
+# The comment above a key, or above its group, lists the placeholders it takes.
+
+# No placeholders.
+prefix: '<dark_gray>[<gold>Sign</gold>]</dark_gray>'
+
+# No placeholders.
+common:
+  players-only: '<prefix> <red>Only players can use this command.</red>'
+  error: '<prefix> <red>Something went wrong.</red> <gray>The server log has the details.</gray>'
+
+help:
+  # <page> <pages>
+  header: '<prefix> <gold>Sign commands</gold> <dark_gray>(page <white><page></white> of <white><pages></white>)</dark_gray>'
+  # No placeholders.
+  header-single: '<prefix> <gold>Sign commands</gold>'
+  # No placeholders. One row per command; a player only sees the rows for commands they may use.
+  usage:
+    help: '<white>/sign help [page]</white> <dark_gray>-</dark_gray> <gray>List the commands you can use.</gray>'
+    ui: '<white>/sign ui</white> <dark_gray>-</dark_gray> <gray>Open the sign editor on a sign.</gray>'
+    set: '<white>/sign [set] \<lines> [text]</white> <dark_gray>-</dark_gray> <gray>Set lines, such as 1 or 1,3 or 2-4, to the text.</gray>'
+    clear: '<white>/sign [clear] [lines]</white> <dark_gray>-</dark_gray> <gray>Blank the lines, or the whole sign.</gray>'
+    cancel: '<white>/sign cancel</white> <dark_gray>-</dark_gray> <gray>Cancel a waiting action or an open sign editor.</gray>'
+    status: '<white>/sign status</white> <dark_gray>-</dark_gray> <gray>Show your history, waiting action and clipboard.</gray>'
+    copy: '<white>/sign copy [lines]</white> <dark_gray>-</dark_gray> <gray>Copy lines to your clipboard.</gray>'
+    cut: '<white>/sign cut [lines]</white> <dark_gray>-</dark_gray> <gray>Copy lines, then blank them on the sign.</gray>'
+    paste: '<white>/sign paste</white> <dark_gray>-</dark_gray> <gray>Write your clipboard onto a sign.</gray>'
+    undo: '<white>/sign undo</white> <dark_gray>-</dark_gray> <gray>Revert your latest sign edit.</gray>'
+    redo: '<white>/sign redo</white> <dark_gray>-</dark_gray> <gray>Reapply the edit you last undid.</gray>'
+    wax: '<white>/sign wax</white> <dark_gray>-</dark_gray> <gray>Wax a sign.</gray>'
+    unwax: '<white>/sign unwax</white> <dark_gray>-</dark_gray> <gray>Remove the wax from a sign.</gray>'
+    version: '<white>/sign version</white> <dark_gray>-</dark_gray> <gray>Show the installed version.</gray>'
+    reload: '<white>/sign reload</white> <dark_gray>-</dark_gray> <gray>Reload messages.yml.</gray>'
+
+# No placeholders.
+target:
+  right-click-sign: '<prefix> <yellow>Right-click a sign to apply this.</yellow> <gray>Use <white>/sign cancel</white> to stop.</gray>'
+
+# No placeholders.
+pending:
+  cancelled: '<prefix> <green>Cancelled.</green>'
+  none-to-cancel: '<prefix> <red>You have nothing to cancel.</red>'
+
+edit:
+  # No placeholders.
+  unchanged: '<prefix> <red>The sign did not change.</red>'
+  forbidden: '<prefix> <red>You may not edit that sign.</red> <gray>Another plugin refused the edit.</gray>'
+  sign-gone: '<prefix> <red>That sign no longer exists.</red>'
+  editor-failed: '<prefix> <red>The sign editor could not be opened.</red>'
+  editor-in-use: '<prefix> <red>Another player is editing that sign.</red>'
+  editor-closed: '<prefix> <red>Your sign editor session ended.</red> <gray>The sign is too far away, gone, or being edited by someone else.</gray>'
+  before-header: '<prefix> <gold>Before:</gold>'
+  after-header: '<prefix> <gold>After:</gold>'
+  after-header-modified: '<prefix> <gold>After</gold> <gray>(another plugin changed the result)</gray><gold>:</gold>'
+  # <number> <text>
+  line: '<dark_gray> <number>:</dark_gray> <reset><text>'
+  # <number> <text>
+  line-changed-before: '<red> <number>:</red> <reset><text>'
+  # <number> <text>
+  line-changed-after: '<green> <number>:</green> <reset><text>'
+  # <number>
+  line-unset: '<dark_gray> <number>: <i>not copied</i></dark_gray>'
+
+# Shown as command syntax errors, so they carry no prefix.
+selection:
+  # <input>
+  not-a-number: "'<input>' is not a line number. Use numbers such as 1 or 1,3 or 2-4."
+  # <min> <max> <input>
+  out-of-range: 'Line numbers go from <min> to <max>, but you typed <input>.'
+  # <low> <high>
+  reversed-range: 'The range <low>-<high> runs backwards. Put the lower number first.'
+  # <input>
+  malformed-range: "'<input>' is not a range. A range has one hyphen, such as 2-4."
+
+# No placeholders.
+clipboard:
+  copied-header: '<prefix> <green>Lines copied:</green>'
+  cut-header: '<prefix> <green>Lines cut:</green>'
+  empty: '<prefix> <red>Your clipboard is empty.</red> <gray>Use <white>/sign copy</white> first.</gray>'
+
+# No placeholders.
+history:
+  nothing-to-undo: '<prefix> <red>You have nothing to undo.</red>'
+  nothing-to-redo: '<prefix> <red>You have nothing to redo.</red>'
+
+# No placeholders.
+wax:
+  applied: '<prefix> <green>Wax applied.</green>'
+  removed: '<prefix> <green>Wax removed.</green>'
+  forbidden-waxed: '<prefix> <red>You may not edit the text of waxed signs.</red>'
+
+status:
+  # <undos> <redos>
+  history: '<prefix> <gold>History:</gold> <gray>undo available <white><undos></white>, redo available <white><redos></white></gray>'
+  # <action>
+  pending: '<prefix> <gold>Waiting action:</gold> <yellow><action></yellow>'
+  # No placeholders.
+  pending-none: '<prefix> <gold>Waiting action:</gold> <gray>none</gray>'
+  pending-hint: '<gray> Right-click a sign to apply it.</gray>'
+  clipboard-header: '<prefix> <gold>Clipboard:</gold>'
+  clipboard-empty: '<prefix> <gold>Clipboard:</gold> <gray>empty</gray>'
+
+# No placeholders. The names of waiting actions, shown by /sign status.
+action:
+  copy: 'copy sign text'
+  cut: 'cut sign text'
+  paste: 'paste lines from clipboard'
+  change-text: 'change sign text'
+  open-editor: 'open sign editor'
+  wax: 'apply wax to sign'
+  unwax: 'remove wax from sign'
+
+version:
+  # <version>
+  info: '<prefix> <gray>SignEditor version <white><version></white></gray>'
+
+# No placeholders.
+reload:
+  success: '<prefix> <green>Messages reloaded.</green>'
+  failed: '<prefix> <red>The reload failed, so the previous messages are still in use.</red> <gray>The server log has the details.</gray>'

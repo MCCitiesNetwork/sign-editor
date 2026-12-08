@@ -1,0 +1,76 @@
+name: SignEditor
+version: "${version}"
+main: com.minecraftcitiesnetwork.signeditor.SignEditorPlugin
+api-version: "26.3"
+description: Edit the text of existing signs by command or through the sign editor.
+
+# Every permission is declared here with a description and a default.
+permissions:
+  signeditor.command.*:
+    description: Every SignEditor permission.
+    default: op
+    children:
+      signeditor.command.help: true
+      signeditor.command.ui: true
+      signeditor.command.set: true
+      signeditor.command.clear: true
+      signeditor.command.cancel: true
+      signeditor.command.status: true
+      signeditor.command.copy: true
+      signeditor.command.cut: true
+      signeditor.command.paste: true
+      signeditor.command.undo: true
+      signeditor.command.redo: true
+      signeditor.command.wax: true
+      signeditor.command.wax.bypass: true
+      signeditor.command.unwax: true
+      signeditor.command.version: true
+      signeditor.command.reload: true
+  signeditor.command.help:
+    description: List the sign commands you may use with /sign help.
+    default: op
+  signeditor.command.ui:
+    description: Open the sign editor with /sign ui, and get formatting codes, history and feedback when you right-click a sign to edit it.
+    default: op
+  signeditor.command.set:
+    description: Set sign lines with /sign set and its short form.
+    default: op
+  signeditor.command.clear:
+    description: Blank sign lines with /sign clear and its short form.
+    default: op
+  signeditor.command.cancel:
+    description: Cancel a waiting sign action or an open sign editor with /sign cancel.
+    default: op
+  signeditor.command.status:
+    description: Show your history, waiting action and clipboard with /sign status.
+    default: op
+  signeditor.command.copy:
+    description: Copy sign lines with /sign copy.
+    default: op
+  signeditor.command.cut:
+    description: Cut sign lines with /sign cut.
+    default: op
+  signeditor.command.paste:
+    description: Paste copied lines onto a sign with /sign paste.
+    default: op
+  signeditor.command.undo:
+    description: Undo your latest sign edit with /sign undo.
+    default: op
+  signeditor.command.redo:
+    description: Redo your latest undone sign edit with /sign redo.
+    default: op
+  signeditor.command.wax:
+    description: Wax a sign with /sign wax.
+    default: op
+  signeditor.command.wax.bypass:
+    description: Edit the text of waxed signs. The sign stays waxed.
+    default: op
+  signeditor.command.unwax:
+    description: Remove the wax from a sign with /sign unwax.
+    default: op
+  signeditor.command.version:
+    description: Show the installed SignEditor version with /sign version.
+    default: op
+  signeditor.command.reload:
+    description: Reload messages.yml with /sign reload.
+    default: op
