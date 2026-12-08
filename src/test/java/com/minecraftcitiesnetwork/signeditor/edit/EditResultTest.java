@@ -2,6 +2,7 @@ package com.minecraftcitiesnetwork.signeditor.edit;
 
 import java.util.List;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -33,5 +34,14 @@ class EditResultTest {
     @Test
     void aProposalAnotherPluginPutBackIsForbidden() {
         Assertions.assertInstanceOf(EditResult.Forbidden.class, EditResult.of(OLD, NEW, OLD));
+    }
+
+    @Test
+    void theSameTextStoredAsADifferentTreeIsUnchangedNotForbidden() {
+        Component flat = Component.text("-=+=-", null, TextDecoration.BOLD);
+        List<Component> stored = List.of(flat);
+        List<Component> proposed = List.of(Component.text().append(flat).build());
+
+        Assertions.assertEquals(new EditResult.Unchanged(stored), EditResult.of(stored, proposed, stored));
     }
 }

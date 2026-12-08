@@ -22,17 +22,18 @@ class SignTextFormatTest {
         return Component.text().append(runs).build();
     }
 
-    // What a player types, to a component.
+    // What a player types, to a component. A line of one style is that one run; more are children of an
+    // empty text.
 
     @Test
     void aColourCodeColoursTheTextAfterIt() {
-        Assertions.assertEquals(runs(run("HELLO", NamedTextColor.AQUA)), SignTextFormat.toComponent("&bHELLO"));
+        Assertions.assertEquals(run("HELLO", NamedTextColor.AQUA), SignTextFormat.toComponent("&bHELLO"));
     }
 
     @Test
     void codesIgnoreCase() {
-        Assertions.assertEquals(runs(run("Hello", NamedTextColor.GREEN)), SignTextFormat.toComponent("&AHello"));
-        Assertions.assertEquals(runs(run("x", null, TextDecoration.BOLD)), SignTextFormat.toComponent("&Lx"));
+        Assertions.assertEquals(run("Hello", NamedTextColor.GREEN), SignTextFormat.toComponent("&AHello"));
+        Assertions.assertEquals(run("x", null, TextDecoration.BOLD), SignTextFormat.toComponent("&Lx"));
     }
 
     @Test
@@ -43,16 +44,16 @@ class SignTextFormatTest {
 
     @Test
     void everyStyleCodeSetsItsStyle() {
-        Assertions.assertEquals(runs(run("x", null, TextDecoration.OBFUSCATED)), SignTextFormat.toComponent("&kx"));
-        Assertions.assertEquals(runs(run("x", null, TextDecoration.STRIKETHROUGH)), SignTextFormat.toComponent("&mx"));
-        Assertions.assertEquals(runs(run("x", null, TextDecoration.UNDERLINED)), SignTextFormat.toComponent("&nx"));
-        Assertions.assertEquals(runs(run("x", null, TextDecoration.ITALIC)), SignTextFormat.toComponent("&ox"));
+        Assertions.assertEquals(run("x", null, TextDecoration.OBFUSCATED), SignTextFormat.toComponent("&kx"));
+        Assertions.assertEquals(run("x", null, TextDecoration.STRIKETHROUGH), SignTextFormat.toComponent("&mx"));
+        Assertions.assertEquals(run("x", null, TextDecoration.UNDERLINED), SignTextFormat.toComponent("&nx"));
+        Assertions.assertEquals(run("x", null, TextDecoration.ITALIC), SignTextFormat.toComponent("&ox"));
     }
 
     @Test
     void aColourCodeClearsEarlierStyles() {
-        Assertions.assertEquals(runs(run("X", NamedTextColor.RED)), SignTextFormat.toComponent("&l&cX"));
-        Assertions.assertEquals(runs(run("X", NamedTextColor.RED, TextDecoration.BOLD)), SignTextFormat.toComponent("&c&lX"));
+        Assertions.assertEquals(run("X", NamedTextColor.RED), SignTextFormat.toComponent("&l&cX"));
+        Assertions.assertEquals(run("X", NamedTextColor.RED, TextDecoration.BOLD), SignTextFormat.toComponent("&c&lX"));
     }
 
     @ParameterizedTest
@@ -71,18 +72,18 @@ class SignTextFormatTest {
 
     @Test
     void sixHexDigitsSetAnExactColour() {
-        Assertions.assertEquals(runs(run("Color", TextColor.color(0xF0F0F0))), SignTextFormat.toComponent("&#f0f0f0Color"));
+        Assertions.assertEquals(run("Color", TextColor.color(0xF0F0F0)), SignTextFormat.toComponent("&#f0f0f0Color"));
     }
 
     @Test
     void threeHexDigitsAreDoubled() {
-        Assertions.assertEquals(runs(run("Text", TextColor.color(0x0088FF))), SignTextFormat.toComponent("&#08FText"));
+        Assertions.assertEquals(run("Text", TextColor.color(0x0088FF)), SignTextFormat.toComponent("&#08FText"));
     }
 
     @Test
     void hexColoursAreReadBeforeSingleCodes() {
         // "&#abcdef" is one colour, not "&#abc" followed by "def".
-        Assertions.assertEquals(runs(run("x", TextColor.color(0xABCDEF))), SignTextFormat.toComponent("&#abcdefx"));
+        Assertions.assertEquals(run("x", TextColor.color(0xABCDEF)), SignTextFormat.toComponent("&#abcdefx"));
     }
 
     @Test
@@ -155,5 +156,19 @@ class SignTextFormatTest {
         Component line = SignTextFormat.toComponent(input);
 
         Assertions.assertEquals(line, SignTextFormat.toComponent(SignTextFormat.toEditable(line)));
+    }
+
+    @Test
+    void textThatDiffersOnlyInWhatTheCodesCannotSayIsTypedAsOneStretch() {
+        Component line = Component.text().append(Component.text("a", NamedTextColor.RED))
+                .append(Component.text("b", NamedTextColor.RED).clickEvent(ClickEvent.runCommand("/shop"))).build();
+
+        Assertions.assertEquals("&cab", SignTextFormat.toEditable(line));
+    }
+
+    @Test
+    void aCodeThatChangesNothingStartsNoNewStretch() {
+        Assertions.assertEquals(run("ab", NamedTextColor.RED), SignTextFormat.toComponent("&ca&cb"));
+        Assertions.assertEquals(run("ab", NamedTextColor.RED), SignTextFormat.toComponent("&ca&r&cb"));
     }
 }

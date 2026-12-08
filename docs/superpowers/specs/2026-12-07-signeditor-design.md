@@ -113,6 +113,8 @@ The base package is `com.minecraftcitiesnetwork.signeditor`. The names below are
 | `selection.LineSelectionError` | Sealed interface | One case per error of section 5, with its values. |
 | `selection.LineSelectionParser` | Plain class | Section 5. Names no server type. |
 | `text.SignTextFormat` | Plain class | Section 6, in both directions. Uses component types only. |
+| `text.LineLeaves` | Plain class | A line taken apart into its leaves (PIPE-12). The comparison of lines and the editable form are both built on it. |
+| `edit.SignLines` | Plain class | Whether two lines, or two sides, are the same (PIPE-12). |
 | `help.HelpPages` | Plain class | Paging rules of section 4.5. |
 | `edit.SignAccess` | Interface | The seam to the world: read a sign side, write lines, read and set wax, call the sign change event, send a client-side preview, open the editor, say whose submission the game would take for a sign and take that leave back, play wax feedback. |
 | `edit.PaperSignAccess` | Class | The only implementation of `SignAccess` that touches the server. |
@@ -463,6 +465,7 @@ Every text change made by command (`set`, `clear`, `cut`, `paste`, `undo`, `redo
 | PIPE-9 | If before and after differ, push the edit onto the player's history (section 12). `undo` and `redo` do not push. |
 | PIPE-10 | Report the result (section 8.2). |
 | PIPE-11 | If the sign disappears at any step, stop with the outcome "sign no longer exists". |
+| PIPE-12 | Wherever lines are compared (before with after, staged with after, the lines an edit changed, the lines a cut did not empty, the lines a reply marks as changed), two lines are the same when they have the same leaves and the same click on their root, not when they are held as the same tree of components. The game, this plugin and other plugins do not all build the same tree for a line. Lines are compared as their leaves: each stretch with every style that applies to it, its own and inherited, with neighbouring text of one style joined, empty text left out and a decoration switched off counted as never set. The click on a line's root is compared by itself, because the game runs a line's click only from there: a line with no text can still hold a command. Where the comparison cannot tell, it says "different": a hover's value, a translation's arguments and a font named though it is the default are compared as they are held. The plugin builds a line of one style as one component, with no wrapper. |
 
 The plugin's permissions decide who may run a command. Whether a given sign may be edited is decided by other plugins through the sign change event.
 

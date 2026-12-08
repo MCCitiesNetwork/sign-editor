@@ -42,7 +42,7 @@ public sealed interface EditResult {
         }
 
         public boolean modifiedByAnotherPlugin() {
-            return !this.staged.equals(this.after);
+            return !SignLines.same(this.staged, this.after);
         }
     }
 
@@ -89,9 +89,9 @@ public sealed interface EditResult {
      */
     static @NotNull EditResult of(@NotNull List<Component> before, @NotNull List<Component> staged,
                                   @NotNull List<Component> after) {
-        if (!before.equals(after)) {
+        if (!SignLines.same(before, after)) {
             return new Changed(before, staged, after);
         }
-        return staged.equals(after) ? new Unchanged(after) : new Forbidden();
+        return SignLines.same(staged, after) ? new Unchanged(after) : new Forbidden();
     }
 }

@@ -4747,6 +4747,7 @@ design in the places below. The code and the spec are current; the listings in t
 | `/sign unwax` on a sign open in an editor | Not considered | Forgets the suspension and always writes the wax off |
 | Live tests | One bot per test | A two-player spec through the runner's `createPlayer` (`InUse`, a suspended sign still counts as waxed) |
 | Line of sight (TGT-1) | A fixed 20 blocks | The player's own reach (`Attribute.BLOCK_INTERACTION_RANGE`): `/sign ui` from 9 to 20 blocks found the sign and then could not open the editor. The hand check "`/sign ui` from 15 blocks away" is gone: a live spec covers a sign out of reach |
+| Comparing lines | `equals` on components | `edit.SignLines.same`, which compares a line's leaves and the click on its root (`text.LineLeaves`: each stretch with its full style; Adventure's `compact()` is not a canonical form): `/sign 1 &l-=+=-` on a line that already read that way answered "another plugin refused the edit", or reported a change, when the stored tree differed from the plugin's |
 
 ## Self-check
 

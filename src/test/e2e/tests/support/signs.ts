@@ -144,6 +144,11 @@ export async function standOutOfReach(server: ServerWrapper, player: PlayerWrapp
   await stand(server, player, OUT_OF_REACH, towards(OUT_OF_REACH, SIGN_CENTRE));
 }
 
+/** Writes the sign's first front line as the game would hold it, from text component data. */
+export async function storeFirstLine(server: ServerWrapper, component: string): Promise<void> {
+  await server.execute(`data modify block ${SIGN.x} ${SIGN.y} ${SIGN.z} front_text.messages[0] set value ${component}`);
+}
+
 /** Takes the sign away. */
 export async function removeSign(server: ServerWrapper): Promise<void> {
   await server.execute(`setblock ${SIGN.x} ${SIGN.y} ${SIGN.z} minecraft:air`);

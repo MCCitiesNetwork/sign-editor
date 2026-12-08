@@ -45,9 +45,9 @@ Packages under `com.minecraftcitiesnetwork.signeditor`:
 | (root) | `SignEditorPlugin` (server-side set-up, executors, shutdown), `SignEditorWiring` (builds every rule class over the seams; the plugin and `TestWiring` both use it), `Permissions` |
 | `command` | `SignCommand` (Brigadier tree), `LineArguments` (the argument types), `LinesAndText` (splits `<lines> [text]`), `SignSuggestions` |
 | `selection` | `LineSelection`, its parser, `LineSelectionError` (one case per error) and the exception that carries it |
-| `text` | `SignTextFormat`: `&` codes to components and back |
+| `text` | `SignTextFormat`: `&` codes to components and back; `LineLeaves`: a line taken apart into its stretches, each with its full style |
 | `help` | `HelpPages` |
-| `edit` | `SignAccess` (the seam to the world), `PaperSignAccess`, `SignEditService` (the edit pipeline, undo, redo, wax), `SignSide` (a position and a face), `LinePatch` (some of a side's lines), `WaxSuspensions` (wax taken off for an editor session), value and result types |
+| `edit` | `SignAccess` (the seam to the world), `PaperSignAccess`, `SignEditService` (the edit pipeline, undo, redo, wax), `SignSide` (a position and a face), `SignLines` (whether lines are the same), `LinePatch` (some of a side's lines), `WaxSuspensions` (wax taken off for an editor session), value and result types |
 | `history` | `SignHistory` |
 | `clipboard` | `Clipboards` and its results |
 | `waiting` | `Waiting` (a `PendingAction` or an `EditorSession`, itself `Open` or `Submitted`), `WaitingSlots`: the one thing a player has outstanding |
@@ -69,6 +69,8 @@ Packages under `com.minecraftcitiesnetwork.signeditor`:
   unless a session on the same sign follows it
   (`WaitingSlots` drives `WaxSuspensions`); a suspended sign still counts as waxed.
 - A sign side travels as a `SignSide`, never as a position and a face apart.
+- Sign lines are compared with `SignLines.same`, never with `equals`: one line can be held as more than one
+  component tree (the game's, the plugin's, another plugin's).
 - A new rule class is built in `SignEditorWiring`. A test that needs more than one rule class takes them from
   `TestWiring`, so it runs the wiring that ships.
 - A per-tick task (`SignActions.endOrphanedSessions`) ends sessions the game no longer takes a submission for.
@@ -84,7 +86,7 @@ Packages under `com.minecraftcitiesnetwork.signeditor`:
 ## Tests
 
 - Unit (`./gradlew test`): every rule class, the listeners' logic methods, messages and reload.
-- Live (`plugwrightTest`, 36 specs in `src/test/e2e/tests`): `SignCommand`, `LineArguments`, `PaperSignAccess`,
+- Live (`plugwrightTest`, 37 specs in `src/test/e2e/tests`): `SignCommand`, `LineArguments`, `PaperSignAccess`,
   `PaperSignTargeter`, the listeners and the plugin class, on a real server, including the sign editor.
 - By hand only (the in-game table at the end of Task 17 in the plan): wax particles and sounds; wall,
   hanging and wall hanging signs; a newly placed sign; a player with one permission; a plugin that

@@ -12,7 +12,6 @@ import java.util.stream.Collectors;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.Style;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.format.TextFormat;
@@ -96,8 +95,7 @@ public final class SignTextFormat {
 
     /** Writes a sign line the way a player would type it. Features the codes cannot express are left out. */
     public static @NotNull String toEditable(@NotNull Component line) {
-        List<Run> runs = new ArrayList<>();
-        flatten(line, Style.empty(), runs);
+        List<Run> runs = runsOf(line);
         StringBuilder editable = new StringBuilder();
         TextColor colour = null;
         Set<TextDecoration> styles = EnumSet.noneOf(TextDecoration.class);
@@ -159,18 +157,14 @@ public final class SignTextFormat {
         if (text.isEmpty()) {
             return;
         }
-        addRun(runs, text.toString(), colour, styles);
-        text.setLength(0);
-    }
-
-    private static void addRun(@NotNull List<Run> runs, @NotNull String text, @Nullable TextColor colour,
-                               @NotNull Set<TextDecoration> styles) {
+        // A code that changes nothing ("&ca&cb") does not start a new run.
         if (!runs.isEmpty() && runs.getLast().sameFormat(colour, styles)) {
             Run last = runs.removeLast();
             runs.add(new Run(last.text() + text, colour, styles));
         } else {
-            runs.add(new Run(text, colour, styles));
+            runs.add(new Run(text.toString(), colour, styles));
         }
+        text.setLength(0);
     }
 
     // One fixed shape, so two inputs that look the same give equal components.
@@ -178,8 +172,9 @@ public final class SignTextFormat {
         if (runs.isEmpty()) {
             return Component.empty();
         }
-        if (runs.size() == 1 && runs.getFirst().sameFormat(null, Set.of())) {
-            return Component.text(runs.getFirst().text());
+        if (runs.size() == 1) {
+            // One style needs no wrapper.
+            return Component.text(runs.getFirst().text(), runs.getFirst().colour(), runs.getFirst().styles());
         }
         TextComponent.Builder line = Component.text();
         for (Run run : runs) {
@@ -188,20 +183,21 @@ public final class SignTextFormat {
         return line.build();
     }
 
-    private static void flatten(@NotNull Component component, @NotNull Style inherited, @NotNull List<Run> runs) {
-        Style style = component.style().merge(inherited, Style.Merge.Strategy.IF_ABSENT_ON_TARGET);
-        if (component instanceof TextComponent text && !text.content().isEmpty()) {
-            Set<TextDecoration> styles = EnumSet.noneOf(TextDecoration.class);
-            for (TextDecoration decoration : TextDecoration.values()) {
-                if (style.decoration(decoration) == TextDecoration.State.TRUE) {
-                    styles.add(decoration);
-                }
+    // Only text is kept, with its colour and the styles that are on: all the typed form can say.
+    private static @NotNull List<Run> runsOf(@NotNull Component component) {
+        List<Run> runs = new ArrayList<>();
+        for (LineLeaves.Leaf leaf : LineLeaves.of(component)) {
+            if (leaf.atom() instanceof TextComponent text) {
+                Set<TextDecoration> styles = EnumSet.noneOf(TextDecoration.class);
+                leaf.style().decorations().forEach((decoration, state) -> {
+                    if (state == TextDecoration.State.TRUE) {
+                        styles.add(decoration);
+                    }
+                });
+                runs.add(new Run(text.content(), leaf.style().color(), styles));
             }
-            addRun(runs, text.content(), style.color(), styles);
         }
-        for (Component child : component.children()) {
-            flatten(child, style, runs);
-        }
+        return runs;
     }
 
     private static @NotNull String colourCode(@Nullable TextColor colour) {

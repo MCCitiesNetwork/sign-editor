@@ -1,6 +1,7 @@
 import { expect, test } from '@plugwright/runner';
 import { commandWaitsForClick, completions, expectBackLines, expectData, expectLines, expectWaxed, freshSign,
-  lookAtSign, removeSign, rightClickSign, standBehindSign, standOutOfReach, waxedSign } from './support/signs.js';
+  lookAtSign, removeSign, rightClickSign, standBehindSign, standOutOfReach, storeFirstLine,
+  waxedSign } from './support/signs.js';
 
 test('/sign set changes the sign the player is looking at', async ({ player, server }) => {
   await freshSign(server, player, 'one', 'two');
@@ -167,4 +168,20 @@ test('a sign beyond the player\'s reach is not in view, so the action waits for 
   player.chat('/sign set 1 far');
   await expect(player).toHaveReceivedMessage('Right-click a sign to apply this.');
   await expectLines(player, 'one');
+});
+
+test('text the sign already has, stored the way the game writes it, counts as no change', async ({ player, server }) => {
+  await freshSign(server, player, 'one');
+  await storeFirstLine(server, '{text:"-=+=-",bold:true}');
+  await expectData(player, /bold/);
+
+  player.chat('/sign 1 &l-=+=-');
+  await expect(player).toHaveReceivedMessage('The sign did not change.');
+
+  // Two styles: the plugin builds two children of an empty text, this is a parent with a child.
+  await storeFirstLine(server, '{text:"a",color:"red",extra:[{text:"b",bold:true}]}');
+  await expectData(player, /red/);
+  const since = player.messageBuffer.length;
+  player.chat('/sign 1 &ca&lb');
+  await expect(player).toHaveReceivedMessage('The sign did not change.', { since });
 });

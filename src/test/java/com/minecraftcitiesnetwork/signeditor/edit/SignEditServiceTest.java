@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -211,5 +212,20 @@ class SignEditServiceTest {
         Assertions.assertFalse(this.world.isWaxed(POSITION));
         Assertions.assertInstanceOf(EditResult.WaxedForbidden.class, refused);
         Assertions.assertInstanceOf(EditResult.Changed.class, allowed);
+    }
+
+    @Test
+    void askingAgainForTextAnotherPluginStoresAsADifferentTreeIsUnchanged() {
+        Component typed = Component.text().append(Component.text("X", null, TextDecoration.BOLD)).build();
+        this.world.place(POSITION, "a");
+        // Stands in for a plugin that rewrites every line it is shown, without changing what it says.
+        this.world.signChange = lines -> Optional.of(lines.stream().map(Component::compact).toList());
+
+        EditResult first = this.service.apply(request(FakeSignAccess.patch(0, typed), false));
+        EditResult second = this.service.apply(request(FakeSignAccess.patch(0, typed), false));
+
+        Assertions.assertFalse(Assertions.assertInstanceOf(EditResult.Changed.class, first).modifiedByAnotherPlugin());
+        Assertions.assertInstanceOf(EditResult.Unchanged.class, second);
+        Assertions.assertEquals(1, this.history.undoCount(PLAYER));
     }
 }

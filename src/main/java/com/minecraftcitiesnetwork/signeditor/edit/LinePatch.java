@@ -40,7 +40,7 @@ public record LinePatch(@NotNull SortedMap<Integer, Component> lines) {
     public static @NotNull LinePatch difference(@NotNull List<Component> from, @NotNull List<Component> to) {
         SortedMap<Integer, Component> lines = new TreeMap<>();
         for (int index = 0; index < to.size(); index++) {
-            if (!to.get(index).equals(from.get(index))) {
+            if (!SignLines.same(to.get(index), from.get(index))) {
                 lines.put(index, to.get(index));
             }
         }

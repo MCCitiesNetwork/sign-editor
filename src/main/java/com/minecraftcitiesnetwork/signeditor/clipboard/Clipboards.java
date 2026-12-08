@@ -5,6 +5,7 @@ import com.minecraftcitiesnetwork.signeditor.edit.EditResult;
 import com.minecraftcitiesnetwork.signeditor.edit.LinePatch;
 import com.minecraftcitiesnetwork.signeditor.edit.SignAccess;
 import com.minecraftcitiesnetwork.signeditor.edit.SignEditService;
+import com.minecraftcitiesnetwork.signeditor.edit.SignLines;
 import com.minecraftcitiesnetwork.signeditor.edit.SignSide;
 import com.minecraftcitiesnetwork.signeditor.selection.LineSelection;
 import java.util.HashMap;
@@ -14,7 +15,6 @@ import java.util.SortedMap;
 import java.util.TreeMap;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -60,7 +60,7 @@ public final class Clipboards {
         SortedMap<Integer, Component> notEmptied = new TreeMap<>();
         for (int index : selection.indices()) {
             Component line = saved.after().get(index);
-            if (!PlainTextComponentSerializer.plainText().serialize(line).isEmpty()) {
+            if (!SignLines.same(line, Component.empty())) {
                 notEmptied.put(index, line);
             }
         }

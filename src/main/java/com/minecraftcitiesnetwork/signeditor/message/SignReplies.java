@@ -6,6 +6,7 @@ import com.minecraftcitiesnetwork.signeditor.clipboard.CutResult;
 import com.minecraftcitiesnetwork.signeditor.edit.EditResult;
 import com.minecraftcitiesnetwork.signeditor.edit.HistoryResult;
 import com.minecraftcitiesnetwork.signeditor.edit.LinePatch;
+import com.minecraftcitiesnetwork.signeditor.edit.SignLines;
 import com.minecraftcitiesnetwork.signeditor.edit.WaxResult;
 import com.minecraftcitiesnetwork.signeditor.editor.OpenResult;
 import com.minecraftcitiesnetwork.signeditor.help.HelpPages;
@@ -191,7 +192,7 @@ public final class SignReplies {
     }
 
     private static boolean differs(@NotNull EditResult.Changed changed, int index) {
-        return !changed.before().get(index).equals(changed.after().get(index));
+        return !SignLines.same(changed.before().get(index), changed.after().get(index));
     }
 
     private @NotNull List<Component> withHeader(@NotNull String headerKey, @NotNull LinePatch patch) {
