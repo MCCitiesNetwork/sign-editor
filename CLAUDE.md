@@ -27,6 +27,15 @@ TEST_TIMEOUT=90000 ./gradlew plugwrightTest   # live-server tests (needs Node.js
 ./gradlew plugwrightRunServerLocal            # the test server alone
 ```
 
+## Release
+
+- Repository: `MCCitiesNetwork/sign-editor`. `build.yml` builds every push and pull request.
+- To release: set `version` in `gradle.properties` to the release version, commit, push, then publish a
+  GitHub release whose tag is the bare version (`1.0.0`, no `v`). `release.yml` checks the tag against the
+  version, builds, and attaches `signeditor-<version>.jar` to the release. The next commit opens the next
+  snapshot.
+- Nothing goes to a Maven repository: the plugin has no API for others to compile against.
+
 ## Layout
 
 Packages under `com.minecraftcitiesnetwork.signeditor`:

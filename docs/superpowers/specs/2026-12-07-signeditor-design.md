@@ -880,7 +880,7 @@ Verified by hand on a server started with `runServer`, and reported as manually 
 | REL-2 | It runs `./gradlew build`, so tests and Checkstyle run in CI. It uploads the plugin jar as an artefact kept for 14 days. |
 | REL-3 | It installs the JDK that the Gradle toolchain names. |
 | REL-4 | It has read-only repository permissions and a concurrency group that cancels a superseded run. |
-| REL-5 | There is no deploy workflow, because nothing in this project is published for other plugins to compile against. |
+| REL-5 | `release.yml` runs when a GitHub release is published. It fails if the tag differs from the version in `gradle.properties` or the version is a snapshot, runs `./gradlew build`, and attaches the plugin jar to the release. Nothing is published to a Maven repository, because nothing in this project is for other plugins to compile against. |
 | REL-6 | Development builds carry `-SNAPSHOT`. A release is: set the release version, commit, tag, publish a GitHub release. The next commit opens the next snapshot. |
 | REL-7 | The tag is the bare version with no `v` prefix. |
 | REL-8 | Version bumps count operators as consumers. Renaming or removing a command, a permission node or a message key is a major version. A new command, node or key is a minor version. A fix or a wording change is a patch. The highest bump among the queued changes wins. |

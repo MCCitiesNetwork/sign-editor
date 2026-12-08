@@ -11,7 +11,9 @@ wax and the text on its other side stay as they are.
 
 ## Install
 
-1. Put `signeditor-<version>.jar` in the server's `plugins` folder.
+1. Download `signeditor-<version>.jar` from the
+   [latest release](https://github.com/MCCitiesNetwork/sign-editor/releases/latest) and put it in the
+   server's `plugins` folder.
 2. Start the server.
 3. Give players the permissions they need. By default only operators have them.
 
