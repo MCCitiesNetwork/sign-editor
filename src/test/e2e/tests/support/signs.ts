@@ -63,7 +63,8 @@ function apart(first: number, second: number): number {
  * it in. A bot's own look is not used: the server ignores some of them after a teleport.
  */
 async function stand(server: ServerWrapper, player: PlayerWrapper, feet: Vec3, rotation: Rotation): Promise<void> {
-  await server.execute(`tp ${player.username} ${feet.x} ${feet.y} ${feet.z} ${rotation.yaw} ${rotation.pitch}`);
+  // The game's own tp: EssentialsX takes over tp and drops the rotation.
+  await server.execute(`minecraft:tp ${player.username} ${feet.x} ${feet.y} ${feet.z} ${rotation.yaw} ${rotation.pitch}`);
   const { entity } = player.bot;
   // The bot counts yaw anticlockwise from north and pitch upwards, both in radians.
   const facing = (): Rotation => ({ yaw: 180 - entity.yaw * 180 / Math.PI, pitch: -entity.pitch * 180 / Math.PI });

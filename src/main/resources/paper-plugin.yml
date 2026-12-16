@@ -4,6 +4,14 @@ main: com.minecraftcitiesnetwork.signeditor.SignEditorPlugin
 api-version: "26.3"
 description: Edit the text of existing signs by command or through the sign editor.
 
+# EssentialsX rewrites every line of a sign change at LOWEST priority, where SignEditor reads an editor
+# submission. Listeners of one priority run in the order they were registered, so EssentialsX loads after.
+dependencies:
+  server:
+    Essentials:
+      load: AFTER
+      required: false
+
 # Every permission is declared here with a description and a default.
 permissions:
   signeditor.command.*:

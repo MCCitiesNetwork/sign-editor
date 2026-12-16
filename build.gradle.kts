@@ -72,6 +72,8 @@ plugwright {
                 // the server is 26.3. These two let an older client join a newer server.
                 url("https://hangarcdn.papermc.io/plugins/ViaVersion/ViaVersion/versions/5.12.2/PAPER/ViaVersion-5.12.2.jar")
                 url("https://hangarcdn.papermc.io/plugins/ViaVersion/ViaBackwards/versions/5.12.2/PAPER/ViaBackwards-5.12.2.jar")
+                // EssentialsX: see P-11 in CLAUDE.md.
+                url("https://github.com/EssentialsX/Essentials/releases/download/2.22.0/EssentialsX-2.22.0.jar")
             }
 
             plugins {
@@ -82,6 +84,8 @@ plugwright {
             // are strangers. Plugwright adds its own keys to this file and the server the rest.
             writeFiles {
                 file("server.properties", "white-list=false\nenforce-whitelist=false\n")
+                // With no sign type on, EssentialsX drops the sign handler the editor specs must face.
+                file("plugins/Essentials/config.yml", "enabledSigns:\n  - disposal\nupdate-check: false\n")
             }
         }
     }

@@ -29,15 +29,17 @@ test('closing the editor without a change puts the real sign back', async ({ pla
 
 test('one trip through the editor is one edit, and untouched lines keep their formatting', async ({ player, server }) => {
   await greenHelloSign(server, player);
+  player.chat('/sign set 2 &5&lWheat');
+  await expectLines(player, 'Hello', 'Wheat');
 
   await openEditor(player, () => player.chat('/sign ui'));
-  submitEditor(player, '&aHello', 'added');
-  await expectLines(player, 'Hello', 'added');
-  await expectData(player, /green/);
+  submitEditor(player, '&aHello', '&5&lWheat', 'added');
+  await expectLines(player, 'Hello', 'Wheat', 'added');
+  await expectData(player, /green.*dark_purple/);
 
   player.chat('/sign status');
-  // The command edit and the editor edit: two, not three.
-  await expect(player).toHaveReceivedMessage('History: undo available 2, redo available 0');
+  // The command edits and the editor edit: three, not four.
+  await expect(player).toHaveReceivedMessage('History: undo available 3, redo available 0');
 });
 
 test('/sign ui waits for a right-click when no sign is in view', async ({ player, server }) => {

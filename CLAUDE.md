@@ -109,6 +109,8 @@ Live-test facts, each found the hard way:
   nothing changed. A player with no permission gets no completion reply at all.
 - Plugwright's tasks cannot use the configuration cache; they are marked so, and the rest of the build uses it.
 - `acceptEula.set(true)` in the build records agreement to the Minecraft EULA.
+- The test server runs EssentialsX with one sign type on (`enabledSigns`, written through `writeFiles`): with
+  none on, it drops its sign handler and the editor specs cannot see it. It takes over `tp` (see `stand`).
 
 ## Decisions made in the plan
 
@@ -124,3 +126,6 @@ Live-test facts, each found the hard way:
   game checks wax before it raises the event.
 - P-9 One background thread, for reading `messages.yml`, shut down on disable.
 - P-10 `paper-api` is `compileOnly` and `testImplementation`.
+- P-11 EssentialsX loads after SignEditor (`paper-plugin.yml`). Both read a sign change at LOWEST priority, and
+  EssentialsX turns `&` codes into formatting there; run first, it makes every line of an editor submission
+  differ from what was shown, so every line was written as plain text.
